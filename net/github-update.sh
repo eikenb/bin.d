@@ -30,7 +30,7 @@ download() {
 
   curl -s "https://api.github.com/repos/$ORG/$PROJECT/releases/latest" \
       | jq -r '.assets[] | select(.name |test("'"$NAME_REGEX"'")) | .browser_download_url' \
-      | wget -q --show-progress -O "$package" -i -
+      | xargs -I "{}" curl -L --progress-bar -o "$package" "{}"
   digest=$(curl -s "https://api.github.com/repos/$ORG/$PROJECT/releases/latest" \
     | jq -r '.assets[] | select(.name |test("'"$NAME_REGEX"'")) | .digest')
   # shellcheck disable=SC2046
